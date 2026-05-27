@@ -1,0 +1,16 @@
+[
+  {
+    "device_type": "cisco_ios",
+    "host": "192.168.1.1",
+    "username": "admin",
+    "password": "SuperSecurePassword123",
+    "secret": "EnableSecretPassword"
+  },
+  {
+    "device_type": "cisco_ios",
+    "host": "192.168.2.254",
+    "username": "net_engineer",
+    "password": "CorporatePassword321",
+    "secret": "EnableSecretPassword"
+  }
+]
