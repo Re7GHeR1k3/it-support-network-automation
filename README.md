@@ -1,19 +1,30 @@
-# Enterprise IT Support & Network Automation Suite
+# IT Support & Network Automation Tools
 
-A production-ready toolkit combining automated Helpdesk diagnostics utilities and core Network Administration pipeline orchestration engines.
+This is a working project that I configured and tested using PyCharm and Ubuntu (WSL2). These tools are built to automate routine tasks for IT support and system administration.
 
-## Suite Modules
+## Project Components:
 
-### 1. Helpdesk Tier 1/2 Automation (`system_audit.sh`)
-A lightweight Bash engine built to automate workstation diagnostics. It benchmarks hardware footprints, verifies system storage thresholds, audits local network configurations (ICMP routing boundaries), and flags weak local account permissions configuration.
+1. **Network Analyzer (`packet_analyzer.py`)** — A Python script that connects to the network interface and captures network traffic in real time. It detects packet types (TCP, UDP, ICMP) and calculates the exact amount of data (in KB) transferred between devices.
+2. **System Auditor (`system_audit.sh`)** — A Bash script for Linux automation. It checks the system's health with a single command, gathering OS versions, free disk space, and checking critical file permissions.
 
-### 2. Live Wire-Level Traffic Analyzer (`packet_analyzer.py`)
-An active Python script leveraging raw socket capturing capabilities to decapsulate network packets across OSI Layers 3 & 4. Dynamically logs protocol metrics distribution (TCP, UDP, ICMP) and computes realtime conversational byte metrics between endpoints.
+---
 
-### 3. Asynchronous NetDevOps Pipeline (`network_automation.py`)
-A structural Python network management script built with **Netmiko** to interact with remote Cisco IOS architectures over SSH. Automatically ingests target nodes defined in `network_inventory.json`, initiates configuration backups, and maintains persistent logging.
+## How to Run This in PyCharm:
 
-## Execution Matrix
-* Run Helpdesk Audit: `sudo ./system_audit.sh`
-* Run Network Sniffer: `sudo python3 packet_analyzer.py`
-* Run SSH Automation: `python3 network_automation.py`
+To run these tools correctly, open the **Ubuntu** terminal tab at the bottom of PyCharm and follow these steps:
+
+### 1. Install the required library (done once):
+```bash
+pip install scapy --break-system-packages 
+```
+### 2. Start the network traffic analyzer:
+
+python3 packet_analyzer.py
+### 3. How to see it in action:
+
+After launch, the analyzer waits for active traffic. Open a second Ubuntu terminal tab next to it and start a simple ping:
+
+```Bash
+ping 8.8.8.8
+```
+The analyzer will instantly capture these packets and display a live statistics table directly in your console.
